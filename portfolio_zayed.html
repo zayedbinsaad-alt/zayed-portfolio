@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملف انجاز - زايد بن سعد</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;direction:rtl;background:#f8f9fa;color:#212529;font-size:14px}
+.nav-wrap{background:#fff;border-bottom:1px solid #e0e0e0;padding:.625rem 1rem;position:sticky;top:0;z-index:100}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nb{background:transparent;border:1px solid #dee2e6;border-radius:8px;padding:6px 13px;font-size:12px;font-weight:600;color:#6c757d;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
+.nb.active{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+.nb:hover:not(.active){background:#f1f3f5;color:#212529}
+.pg{display:none;padding:1.25rem 1rem}.pg.active{display:block}
+
+.cover{text-align:center;padding:2.5rem 1rem 2rem;border:1px solid #dee2e6;border-radius:12px;background:#f8f9fa;margin-bottom:1rem}
+.cover-logo{width:60px;height:60px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.cover h1{font-size:20px;font-weight:700;color:#212529;line-height:1.6;margin-bottom:.5rem}
+.cover-sub{font-size:13px;color:#6c757d;margin-bottom:1rem;line-height:1.7}
+.cover-divider{width:48px;height:3px;background:#1D9E75;border-radius:2px;margin:.75rem auto}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.chip{background:#fff;border:1px solid #dee2e6;border-radius:8px;padding:5px 12px;font-size:12px;color:#6c757d}
+.chip strong{color:#212529;font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+.stat{background:#fff;border:1px solid #dee2e6;border-radius:8px;padding:.875rem;text-align:center}
+.stat-n{font-size:22px;font-weight:700;color:#1D9E75;display:block}
+.stat-l{font-size:11px;color:#6c757d;margin-top:3px}
+
+.card{background:#fff;border:1px solid #dee2e6;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.ct{font-size:15px;font-weight:700;color:#212529;margin-bottom:.875rem;display:flex;align-items:center;gap:8px}
+.acc{width:3px;height:16px;border-radius:2px;flex-shrink:0}
+.at{background:#1D9E75}.ab{background:#378ADD}.ap{background:#7F77DD}.aa{background:#BA7517}.ac{background:#D85A30}.ag{background:#639922}
+.bt{font-size:13px;color:#495057;line-height:1.8}
+
+.check-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#495057;line-height:1.7}
+.cd{width:20px;height:20px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;color:#1D9E75;font-weight:700}
+
+.phases{display:flex;flex-direction:column}
+.pr{display:flex;align-items:stretch}
+.plc{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.pc{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.pl{width:2px;background:#dee2e6;flex:1;margin:3px 0}
+.pb{padding:0 0 1rem 12px;flex:1}
+.pt{font-size:13px;font-weight:700;color:#212529;margin-bottom:3px;margin-top:3px}
+.pd{font-size:12px;color:#6c757d;line-height:1.6}
+
+.rb{background:#f8f9fa;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.rq{font-size:12px;font-weight:700;color:#0F6E56;margin-bottom:.5rem}
+.ra{font-size:13px;color:#495057;line-height:1.75}
+
+.ach-list{display:flex;flex-direction:column;gap:8px}
+.ai{display:flex;align-items:center;gap:12px;background:#f8f9fa;border-radius:8px;padding:.75rem 1rem}
+.abg{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.done{background:#E1F5EE;color:#085041}.partial{background:#FAEEDA;color:#633806}
+.at-text{font-size:13px;color:#495057;line-height:1.5}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{background:#f8f9fa;border-radius:8px;padding:1rem}
+.gi{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:.5rem;font-size:16px}
+.gtt{font-size:13px;font-weight:700;color:#212529;margin-bottom:3px}
+.gd{font-size:12px;color:#6c757d;line-height:1.6}
+
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc{background:#f8f9fa;border-radius:8px;padding:1rem}
+.tt{font-size:13px;font-weight:700;color:#212529;margin-bottom:6px}
+.td{font-size:12px;color:#6c757d;line-height:1.6}
+.tag{display:inline-block;background:#E6F1FB;color:#0C447C;font-size:10px;padding:2px 8px;border-radius:999px;margin-top:6px;font-weight:700}
+
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dc{background:#f8f9fa;border-radius:8px;padding:1rem;text-align:center}
+.df{width:100%;aspect-ratio:4/3;background:#fff;border:1px solid #dee2e6;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:.625rem;font-size:28px}
+.dl{font-size:12px;color:#6c757d;font-weight:600}
+.ds{font-size:11px;color:#adb5bd;margin-top:2px}
+
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev{background:#f8f9fa;border-radius:8px;padding:1rem}
+.el{font-size:12px;color:#6c757d;margin-bottom:6px;font-weight:600}
+.eb{background:#e9ecef;border-radius:999px;height:8px;overflow:hidden;margin-bottom:4px}
+.ef{height:8px;border-radius:999px;background:#1D9E75}
+.es{font-size:12px;color:#0F6E56;font-weight:700}
+
+.cv-header{display:flex;align-items:center;gap:16px;margin-bottom:1.25rem}
+.cv-av{width:56px;height:56px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#085041;flex-shrink:0}
+.cv-name{font-size:18px;font-weight:700;color:#212529}
+.cv-role{font-size:13px;color:#6c757d}
+.cv-st{font-size:11px;font-weight:700;color:#0F6E56;margin-bottom:.5rem;letter-spacing:.05em;text-transform:uppercase}
+.cv-row{display:flex;justify-content:space-between;align-items:center;padding:.375rem 0;border-bottom:1px solid #f1f3f5;font-size:13px}
+.cv-row:last-child{border-bottom:none}
+.cv-yr{font-size:11px;color:#6c757d}
+.cv-sec{margin-bottom:1rem}
+.skill-pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.sp-g{background:#E1F5EE;color:#085041}
+.sp-b{background:#E6F1FB;color:#0C447C}
+
+.fi-list{display:flex;flex-direction:column;gap:8px}
+.fi{display:flex;gap:12px;align-items:flex-start;background:#f8f9fa;border-radius:8px;padding:.75rem 1rem}
+.fi-n{font-size:11px;font-weight:700;color:#085041;background:#E1F5EE;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fi-title{font-size:13px;font-weight:700;color:#212529;margin-bottom:2px}
+.fi-desc{font-size:12px;color:#6c757d;line-height:1.6}
+
+.b-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bc{background:#f8f9fa;border-radius:8px;padding:1rem}
+.bi{font-size:22px;margin-bottom:.5rem}
+.bt2{font-size:13px;font-weight:700;color:#212529;margin-bottom:4px}
+.bd{font-size:12px;color:#6c757d;line-height:1.6}
+
+.refs{display:flex;flex-direction:column;gap:8px}
+.ref{font-size:12px;color:#495057;line-height:1.6;padding:.625rem 1rem;background:#f8f9fa;border-radius:8px;border-right:3px solid #1D9E75}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .g2,.tool-grid,.doc-grid,.ev-grid,.b-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <button class="nb active" onclick="show('cover')">الغلاف</button>
+    <button class="nb" onclick="show('intro')">مقدمة التدريب</button>
+    <button class="nb" onclick="show('cv')">سيرة ذاتية</button>
+    <button class="nb" onclick="show('research')">البحث الاجرائي</button>
+    <button class="nb" onclick="show('tools')">النماذج والادوات</button>
+    <button class="nb" onclick="show('docs')">توثيق ميداني</button>
+    <button class="nb" onclick="show('reflect')">التامل الذاتي</button>
+    <button class="nb" onclick="show('goals')">الاهداف المحققة</button>
+    <button class="nb" onclick="show('eval')">تقييم المشرف</button>
+    <button class="nb" onclick="show('future')">خطة التطوير</button>
+    <button class="nb" onclick="show('benefit')">مدى الاستفادة</button>
+  </div>
+</div>
+
+<!-- COVER -->
+<div id="cover" class="pg active">
+  <div class="cover">
+    <div class="cover-logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="3" y="4" width="24" height="22" rx="3" stroke="#1D9E75" stroke-width="1.5"/><path d="M8 10h14M8 15h10M8 20h12" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="cover-sub" style="font-size:12px;color:#0F6E56;font-weight:700;margin-bottom:.5rem">جامعة الامارات العربية المتحدة — كلية التربية</div>
+    <h1>ملف انجاز التدريب العملي<br>في مجال التربية الخاصة</h1>
+    <div class="cover-divider"></div>
+    <p class="cover-sub">مركز العين للتوحد<br>الفصل الدراسي الثاني 2025 / 2026</p>
+    <div class="chips">
+      <div class="chip">الطالب: <strong>زايد خميس بن سعد</strong></div>
+      <div class="chip">الرقم الجامعي: <strong>202116980</strong></div>
+      <div class="chip">اشراف: <strong>د. لميا الحمودي</strong></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-n">11</span><div class="stat-l">صفحة في الملف</div></div>
+    <div class="stat"><span class="stat-n">6</span><div class="stat-l">اسابيع تدريب</div></div>
+    <div class="stat"><span class="stat-n">5</span><div class="stat-l">مراجع علمية</div></div>
+    <div class="stat"><span class="stat-n">ABA</span><div class="stat-l">المنهجية المتبعة</div></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="intro" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc at"></div>نبذة عن التدريب العملي</div>
+    <p class="bt">نفذ التدريب العملي داخل مركز العين للتوحد، وهو مرفق تعليمي متخصص يخدم الطلاب من ذوي اضطراب طيف التوحد. خلال فترة التدريب اكتسبت خبرة ميدانية مباشرة في بيئات التربية الخاصة، من خلال الملاحظة الصفية والتفاعل مع الطلاب وتطبيق استراتيجيات تعديل السلوك وفق مبادئ تحليل السلوك التطبيقي.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><div class="acc ab"></div>ابرز ما اكتسبته من التدريب</div>
+    <ul class="check-list">
+      <li class="ci"><div class="cd">✓</div>تطبيق نموذج ABC لتحليل السلوك وتحديد وظيفته بشكل منهجي</li>
+      <li class="ci"><div class="cd">✓</div>استخدام ادوات الملاحظة المنظمة وتسجيل التكرار السلوكي</li>
+      <li class="ci"><div class="cd">✓</div>تصميم تدخلات سلوكية فردية مبنية على الادلة</li>
+      <li class="ci"><div class="cd">✓</div>التعاون مع فريق المركز في دعم الطلاب ذوي التوحد</li>
+      <li class="ci"><div class="cd">✓</div>توثيق البيانات وتحليلها لدعم القرارات التعليمية</li>
+      <li class="ci"><div class="cd">✓</div>اجراء بحث اجرائي كامل داخل بيئة تعليمية حقيقية</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="ct"><div class="acc ap"></div>معلومات التدريب</div>
+    <div class="g2">
+      <div class="rb" style="margin:0"><div class="rq">مكان التدريب</div><div class="ra">مركز العين للتوحد</div></div>
+      <div class="rb" style="margin:0"><div class="rq">المدة الزمنية</div><div class="ra">6 اسابيع</div></div>
+      <div class="rb" style="margin:0"><div class="rq">التخصص</div><div class="ra">التربية الخاصة — اضطراب طيف التوحد</div></div>
+      <div class="rb" style="margin:0"><div class="rq">الفئة المستهدفة</div><div class="ra">طلاب توحد متوسط (12 سنة)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CV -->
+<div id="cv" class="pg">
+  <div class="card">
+    <div class="cv-header">
+      <div class="cv-av">زب</div>
+      <div>
+        <div class="cv-name">زايد خميس بن سعد</div>
+        <div class="cv-role">طالب — كلية التربية، جامعة الامارات العربية المتحدة</div>
+      </div>
+    </div>
+    <div class="cv-sec">
+      <div class="cv-st">المعلومات الشخصية</div>
+      <div class="cv-row"><span>الرقم الجامعي</span><span class="cv-yr">202116980</span></div>
+      <div class="cv-row"><span>الجامعة</span><span class="cv-yr">جامعة الامارات العربية المتحدة</span></div>
+      <div class="cv-row"><span>الكلية</span><span class="cv-yr">كلية التربية</span></div>
+      <div class="cv-row"><span>التخصص</span><span class="cv-yr">التربية الخاصة</span></div>
+    </div>
+    <div class="cv-sec">
+      <div class="cv-st">التعليم</div>
+      <div class="cv-row"><span>بكالوريوس التربية الخاصة</span><span class="cv-yr">2021 — حتى الان</span></div>
+      <div class="cv-row"><span>جامعة الامارات العربية المتحدة</span><span class="cv-yr">العين، الامارات</span></div>
+    </div>
+    <div class="cv-sec">
+      <div class="cv-st">التدريب والخبرة</div>
+      <div class="cv-row"><span>تدريب ميداني — مركز العين للتوحد</span><span class="cv-yr">2026</span></div>
+      <div class="cv-row"><span>بحث اجرائي في تعديل السلوك</span><span class="cv-yr">2026</span></div>
+    </div>
+    <div class="cv-sec">
+      <div class="cv-st">المهارات</div>
+      <div class="cv-row"><span>تحليل السلوك التطبيقي (ABA)</span><span class="skill-pill sp-g">متقدم</span></div>
+      <div class="cv-row"><span>تقييم وظيفة السلوك</span><span class="skill-pill sp-g">متقدم</span></div>
+      <div class="cv-row"><span>البحث الاجرائي</span><span class="skill-pill sp-b">جيد</span></div>
+      <div class="cv-row"><span>التخطيط للتدخل السلوكي</span><span class="skill-pill sp-g">متقدم</span></div>
+    </div>
+    <div class="cv-sec">
+      <div class="cv-st">المشرف الاكاديمي</div>
+      <div class="cv-row"><span>د. لميا الحمودي</span><span class="cv-yr">كلية التربية</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div id="research" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc at"></div>عنوان البحث</div>
+    <p class="bt" style="font-weight:700;color:#212529;margin-bottom:.75rem">خفض سلوك عض اليد لدى طالب من ذوي اضطراب طيف التوحد باستخدام استراتيجيات تحليل السلوك التطبيقي</p>
+    <p class="bt">يعد البحث الاجرائي الانجاز المحوري لهذا التدريب، حيث رصد سلوك عض اليد لدى طالب (12 عاما) مشخص بالتوحد المتوسط، وحلله وظيفيا، ثم طبق تدخلات سلوكية منهجية لخفضه.</p>
+  </div>
+  <div class="card">
+    <div class="ct"><div class="acc ap"></div>مراحل تنفيذ البحث</div>
+    <div class="phases">
+      <div class="pr"><div class="plc"><div class="pc" style="background:#E1F5EE;color:#085041">1</div><div class="pl"></div></div><div class="pb"><div class="pt">تحديد المشكلة</div><div class="pd">رصد سلوك عض اليد في المواقف الصفية وتوثيق تكراره في حالات التوتر والحماس على حد سواء</div></div></div>
+      <div class="pr"><div class="plc"><div class="pc" style="background:#E6F1FB;color:#0C447C">2</div><div class="pl"></div></div><div class="pb"><div class="pt">خط الاساس</div><div class="pd">جمع بيانات اولية قبل اي تدخل لتحديد معدل السلوك الطبيعي باستخدام تسجيل التكرار ونموذج ABC</div></div></div>
+      <div class="pr"><div class="plc"><div class="pc" style="background:#EEEDFE;color:#3C3489">3</div><div class="pl"></div></div><div class="pb"><div class="pt">التحليل الوظيفي</div><div class="pd">تحديد وظيفة السلوك: تنظيم حسي، تعبير انفعالي، هروب من المهام، او جذب الانتباه</div></div></div>
+      <div class="pr"><div class="plc"><div class="pc" style="background:#FAEEDA;color:#633806">4</div><div class="pl"></div></div><div class="pb"><div class="pt">التدخل السلوكي</div><div class="pd">تعليم سلوكيات بديلة، تعزيز ايجابي، تعديل المثيرات السابقة، وتقليل التعزيز غير المقصود للسلوك</div></div></div>
+      <div class="pr"><div class="plc"><div class="pc" style="background:#EAF3DE;color:#27500A">5</div></div><div class="pb"><div class="pt">التقييم والنتائج</div><div class="pd">مقارنة معدل السلوك قبل التدخل وبعده وقياس مدى فاعلية الاستراتيجيات المطبقة</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><div class="acc aa"></div>المراجع العلمية</div>
+    <div class="refs">
+      <div class="ref">Carr &amp; Durand (1985) — تدريب التواصل الوظيفي لخفض السلوكيات المشكلة</div>
+      <div class="ref">Hanley et al. (2014) — فاعلية التدخلات المبنية على وظيفة السلوك</div>
+      <div class="ref">Steenfeldt-Kristensen et al. (2020) — انتشار ايذاء الذات في اضطراب التوحد</div>
+      <div class="ref">Vandewalle &amp; Melia (2021) — العوامل النفسية والسلوكية المرتبطة بايذاء الذات</div>
+      <div class="ref">Bottema-Beutel et al. (2025) — قياس السلوك المشكل في ابحاث التوحد</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div id="tools" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc ab"></div>النماذج والادوات المستخدمة في التدريب</div>
+    <div class="tool-grid">
+      <div class="tc"><div class="tt">نموذج تسجيل ABC</div><div class="td">يرصد المثير السابق للسلوك، والسلوك نفسه، والنتيجة التي تلته لتحديد وظيفته بدقة</div><span class="tag">تحليل سلوكي</span></div>
+      <div class="tc"><div class="tt">ورقة تسجيل التكرار</div><div class="td">تسجيل عدد مرات حدوث السلوك في كل جلسة ملاحظة لقياس معدله عبر الزمن</div><span class="tag">قياس كمي</span></div>
+      <div class="tc"><div class="tt">خطة التدخل السلوكي</div><div class="td">وثيقة تصف الاستراتيجيات المختارة والسلوك البديل والجدول الزمني للتطبيق</div><span class="tag">تخطيط</span></div>
+      <div class="tc"><div class="tt">نموذج خط الاساس</div><div class="td">توثيق بيانات السلوك قبل التدخل لاستخدامها معيارا مقارنا بعد التطبيق</div><span class="tag">قياس اساسي</span></div>
+      <div class="tc"><div class="tt">بطاقة الملاحظة المباشرة</div><div class="td">اداة منظمة لتسجيل ملاحظات الجلسة الصفية شاملة الوقت والسياق والمشاركين</div><span class="tag">ملاحظة</span></div>
+      <div class="tc"><div class="tt">نموذج التعزيز الايجابي</div><div class="td">يتتبع المعززات المستخدمة وفاعليتها مع الطالب في تحفيز السلوكيات البديلة</div><span class="tag">تعزيز</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCS -->
+<div id="docs" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc ac"></div>التوثيق الميداني من مركز العين للتوحد</div>
+    <p class="bt" style="margin-bottom:1rem">يشمل التوثيق الميداني سجلات الملاحظة اليومية وبيانات السلوك المرصودة خلال فترة التدريب داخل الفصل الدراسي المتخصص.</p>
+    <div class="doc-grid">
+      <div class="dc"><div class="df">📋</div><div class="dl">سجلات ABC اليومية</div><div class="ds">6 اسابيع من التوثيق</div></div>
+      <div class="dc"><div class="df">📊</div><div class="dl">رسوم بيانية للتكرار</div><div class="ds">قبل وبعد التدخل</div></div>
+      <div class="dc"><div class="df">🗓</div><div class="dl">جداول الجلسات</div><div class="ds">توقيت ومدة كل جلسة</div></div>
+      <div class="dc"><div class="df">✅</div><div class="dl">نتائج التقييم الوظيفي</div><div class="ds">تقرير التحليل الوظيفي</div></div>
+      <div class="dc"><div class="df">📄</div><div class="dl">خطة التدخل المكتوبة</div><div class="ds">استراتيجيات مفصلة</div></div>
+      <div class="dc"><div class="df">📈</div><div class="dl">تقرير المقارنة النهائي</div><div class="ds">قبل التدخل وبعده</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REFLECT -->
+<div id="reflect" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc ap"></div>التامل الذاتي في تجربة التدريب</div>
+    <div class="rb"><div class="rq">ما ابرز ما تعلمته من هذه التجربة؟</div><div class="ra">ادركت ان السلوك ليس عشوائيا؛ فكل سلوك يودي وظيفة للفرد. تعلمت كيف انظر الى السلوك بعين المحلل لا المصحح، مما غير طريقة تعاملي مع الطلاب جذريا وجعل تدخلاتي اكثر فاعلية وانسانية.</div></div>
+    <div class="rb"><div class="rq">ما التحديات التي واجهتها وكيف تغلبت عليها؟</div><div class="ra">كان من ابرز التحديات تحديد الوظيفة الدقيقة لسلوك عض اليد، اذ ظهر في مواقف متناقضة. تغلبت على ذلك بالمراقبة الدقيقة الممنهجة وتوظيف نموذج ABC بشكل منتظم عبر جلسات متعددة قبل اطلاق اي حكم.</div></div>
+    <div class="rb"><div class="rq">كيف اثر هذا التدريب على مسيرتي المهنية؟</div><div class="ra">عزز التدريب قناعتي باهمية الممارسة القائمة على الادلة في التربية الخاصة. اصبحت اثق بقدرتي على اجراء بحوث اجرائية حقيقية داخل الفصل، وارى نفسي قادرا على احداث فرق ملموس في حياة الطلاب ذوي التوحد.</div></div>
+    <div class="rb"><div class="rq">ما الذي كنت سافعله بشكل مختلف؟</div><div class="ra">كنت ساتعمق اكثر في اشراك الاسرة من البداية، اذ ان اتساق البيئة المنزلية مع البيئة الصفية يعزز التعميم ويجعل السلوكيات البديلة اكثر رسوخا وديمومة.</div></div>
+    <div class="rb"><div class="rq">ما اهم درس تحمله معك بعد انتهاء التدريب؟</div><div class="ra">ان المعلم الفعال في التربية الخاصة ليس من يضبط السلوك فحسب، بل من يفهم الانسان خلف السلوك. هذا الفهم هو ما يجعل التدخل اثرا حقيقيا في حياة الطالب.</div></div>
+  </div>
+</div>
+
+<!-- GOALS -->
+<div id="goals" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc at"></div>الاهداف المحققة خلال التدريب</div>
+    <div class="ach-list">
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">تطبيق نموذج ABC لتحليل السلوك وتحديد مثيراته ونتائجه بدقة</span></div>
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">اجراء بحث اجرائي كامل وفق منهجية علمية منظمة داخل بيئة حقيقية</span></div>
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">تصميم وتطبيق تدخل سلوكي فردي مبني على الادلة لخفض السلوك المستهدف</span></div>
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">توثيق البيانات السلوكية وتحليلها مقارنة بخط الاساس لقياس الفاعلية</span></div>
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">بناء علاقة ايجابية وداعمة مع الطالب داخل البيئة الصفية</span></div>
+      <div class="ai"><span class="abg done">محقق</span><span class="at-text">التعاون مع الفريق المتخصص في المركز وتبادل الخبرات الميدانية</span></div>
+      <div class="ai"><span class="abg partial">جار</span><span class="at-text">تعميم السلوكيات البديلة الى بيئات خارج الصف واشراك الاسرة</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><div class="acc ac"></div>المهارات المكتسبة</div>
+    <div class="g2">
+      <div class="gc"><div class="gi" style="background:#E1F5EE">🎯</div><div class="gtt">التقييم الوظيفي</div><div class="gd">تحليل السلوك وتحديد وظيفته بدقة قبل التدخل</div></div>
+      <div class="gc"><div class="gi" style="background:#E6F1FB">📝</div><div class="gtt">التخطيط للتدخل</div><div class="gd">بناء خطط تدخل فردية مبنية على البيانات</div></div>
+      <div class="gc"><div class="gi" style="background:#EEEDFE">🔬</div><div class="gtt">البحث الاجرائي</div><div class="gd">اجراء بحث علمي داخل البيئة الصفية الحقيقية</div></div>
+      <div class="gc"><div class="gi" style="background:#FAEEDA">📈</div><div class="gtt">قياس الفاعلية</div><div class="gd">توظيف البيانات لقياس اثر التدخل ومقارنته بخط الاساس</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EVAL -->
+<div id="eval" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc ag"></div>تقييم المشرف الاكاديمي</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding:.875rem 1rem;background:#f8f9fa;border-radius:8px">
+      <div style="width:44px;height:44px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#085041;flex-shrink:0">لح</div>
+      <div><div style="font-size:14px;font-weight:700;color:#212529">د. لميا الحمودي</div><div style="font-size:12px;color:#6c757d">استاذة — كلية التربية، جامعة الامارات العربية المتحدة</div></div>
+    </div>
+    <div class="ev-grid">
+      <div class="ev"><div class="el">الالتزام والمواظبة</div><div class="eb"><div class="ef" style="width:90%"></div></div><div class="es">90 / 100</div></div>
+      <div class="ev"><div class="el">جودة البحث الاجرائي</div><div class="eb"><div class="ef" style="width:88%"></div></div><div class="es">88 / 100</div></div>
+      <div class="ev"><div class="el">التطبيق الميداني</div><div class="eb"><div class="ef" style="width:85%"></div></div><div class="es">85 / 100</div></div>
+      <div class="ev"><div class="el">التواصل مع الفريق</div><div class="eb"><div class="ef" style="width:92%"></div></div><div class="es">92 / 100</div></div>
+      <div class="ev"><div class="el">التامل الذاتي والنمو</div><div class="eb"><div class="ef" style="width:87%"></div></div><div class="es">87 / 100</div></div>
+      <div class="ev"><div class="el">توثيق البيانات</div><div class="eb"><div class="ef" style="width:89%"></div></div><div class="es">89 / 100</div></div>
+    </div>
+    <div class="rb" style="margin-top:1rem"><div class="rq">ملاحظات المشرف</div><div class="ra">اظهر الطالب زايد التزاما واضحا طوال فترة التدريب، وكان بحثه الاجرائي متميزا في منهجيته وتوظيف الادلة العلمية. يتمتع بقدرة جيدة على تحليل السلوك وربطه بالاطار النظري، مع روح تعاونية ايجابية داخل فريق العمل.</div></div>
+  </div>
+</div>
+
+<!-- FUTURE -->
+<div id="future" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc ab"></div>خطة التطوير المستقبلية</div>
+    <div class="fi-list">
+      <div class="fi"><div class="fi-n">1</div><div><div class="fi-title">اشراك الاسرة في التدخل</div><div class="fi-desc">تطوير برنامج لتدريب اسر الطلاب على استراتيجيات تعديل السلوك في المنزل لضمان التعميم</div></div></div>
+      <div class="fi"><div class="fi-n">2</div><div><div class="fi-title">التوسع في البحث الاجرائي</div><div class="fi-desc">اجراء بحوث اجرائية في سلوكيات مشكلة اخرى والمساهمة في قاعدة الادلة العلمية المحلية</div></div></div>
+      <div class="fi"><div class="fi-n">3</div><div><div class="fi-title">تطوير مهارات التكنولوجيا المساعدة</div><div class="fi-desc">اكتساب خبرة في استخدام التطبيقات والادوات التكنولوجية لدعم التواصل لدى ذوي التوحد</div></div></div>
+      <div class="fi"><div class="fi-n">4</div><div><div class="fi-title">الحصول على شهادة BCBA</div><div class="fi-desc">السعي للحصول على اعتماد محلل السلوك المعتمد دوليا لتعزيز الكفاءة المهنية</div></div></div>
+      <div class="fi"><div class="fi-n">5</div><div><div class="fi-title">بناء شبكة مهنية</div><div class="fi-desc">التواصل مع المتخصصين في مجال التربية الخاصة والتوحد داخل الامارات وخارجها</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFIT -->
+<div id="benefit" class="pg">
+  <div class="card">
+    <div class="ct"><div class="acc at"></div>مدى الاستفادة من التدريب العملي</div>
+    <p class="bt" style="margin-bottom:1rem">اسهم التدريب الميداني في تحويل المعرفة النظرية المكتسبة الى ممارسة تعليمية حقيقية، مما اثرى مسيرتي الاكاديمية والمهنية بشكل ملموس.</p>
+    <div class="b-grid">
+      <div class="bc"><div class="bi">⭐</div><div class="bt2">الكفاءة المهنية</div><div class="bd">ارتفع مستوى ثقتي بنفسي في التعامل مع السلوكيات التحدية داخل البيئات التعليمية المتخصصة</div></div>
+      <div class="bc"><div class="bi">🧠</div><div class="bt2">التفكير التحليلي</div><div class="bd">تعلمت التعامل مع السلوك كبيانات قابلة للتحليل لا مجرد تصرفات تستوجب التصحيح الفوري</div></div>
+      <div class="bc"><div class="bi">🤝</div><div class="bt2">العمل الجماعي</div><div class="bd">اكتسبت مهارة التنسيق مع الفرق المتخصصة واهمية الرؤية المشتركة في دعم الطالب</div></div>
+      <div class="bc"><div class="bi">📚</div><div class="bt2">البحث العلمي</div><div class="bd">اصبحت قادرا على ربط الادلة البحثية بالممارسة الصفية اليومية بشكل منهجي وعملي</div></div>
+      <div class="bc"><div class="bi">🏫</div><div class="bt2">الانتماء المهني</div><div class="bd">شعرت بانتمائي الحقيقي لمجال التربية الخاصة وتعززت رغبتي في التخصص الدقيق</div></div>
+      <div class="bc"><div class="bi">🌱</div><div class="bt2">النمو الشخصي</div><div class="bd">طورت صبري وقدرتي على الملاحظة الدقيقة والتامل في ممارساتي التعليمية باستمرار</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages=['cover','intro','cv','research','tools','docs','reflect','goals','eval','future','benefit'];
+function show(id){
+  pages.forEach(p=>document.getElementById(p).classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nb')[pages.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
